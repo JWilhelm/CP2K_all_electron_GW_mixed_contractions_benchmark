@@ -5,19 +5,19 @@
  
     n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
  
-    1 (occ)     1         -50.458          -0.011         -17.038         -28.891          -38.615
+    1 (occ)     1         -50.458          -0.007         -44.654         -28.891          -66.228
     2 (occ)     1          -3.180           0.511         -14.034          -9.637           -7.066
-    3 (vir)     1           3.619          -0.509          -1.228          -4.976            6.858
+    3 (vir)     1           3.619          -0.509          -1.227          -4.976            6.859
     4 (vir)     1           4.227          -0.671          -0.816          -4.799            7.539
-    5 (vir)     1           4.227          -0.665          -0.815          -4.799            7.546
-    6 (vir)     1           9.350          -2.374          -2.860          -7.639           11.755  *  m
+    5 (vir)     1           4.227          -0.665          -0.816          -4.799            7.545
+    6 (vir)     1           9.350          -2.374          -2.861          -7.639           11.755  *  m
     7 (vir)     1          13.182          -1.605          -3.103          -8.925           17.399  *
     8 (vir)     1          41.706          -3.840          -2.728         -11.489           46.627  *
     9 (vir)     1          41.706          -3.840          -2.728         -11.489           46.627  *
-   10 (vir)     1          48.151          -3.327          -2.237         -11.202           53.788  *
+   10 (vir)     1          48.151          -3.327          -2.237         -11.202           53.789  *
    11 (vir)     1          72.863          -0.649          -5.698         -16.288           82.804  *
-   12 (vir)     1          84.157          -4.594          -2.176         -13.888           91.275  *
-   13 (vir)     1         464.035           0.001          -8.435         -38.495          494.095  *
+   12 (vir)     1          84.157          -4.595          -2.176         -13.888           91.274  *
+   13 (vir)     1         464.035           0.001          -8.390         -38.495          494.141  *
  
  * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
  m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away
@@ -28,19 +28,19 @@
  
     n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
  
-    1 (occ)     2         -50.458          -0.011         -17.038         -28.891          -38.615
+    1 (occ)     2         -50.458          -0.007         -44.654         -28.891          -66.228
     2 (occ)     2          -3.180           0.511         -14.034          -9.637           -7.066
-    3 (vir)     2           3.619          -0.509          -1.228          -4.976            6.858
+    3 (vir)     2           3.619          -0.509          -1.227          -4.976            6.859
     4 (vir)     2           4.227          -0.671          -0.816          -4.799            7.539
-    5 (vir)     2           4.227          -0.665          -0.815          -4.799            7.546
-    6 (vir)     2           9.350          -2.374          -2.860          -7.639           11.755  *  m
+    5 (vir)     2           4.227          -0.665          -0.816          -4.799            7.545
+    6 (vir)     2           9.350          -2.374          -2.861          -7.639           11.755  *  m
     7 (vir)     2          13.182          -1.605          -3.103          -8.925           17.399  *
     8 (vir)     2          41.706          -3.840          -2.728         -11.489           46.627  *
     9 (vir)     2          41.706          -3.840          -2.728         -11.489           46.627  *
-   10 (vir)     2          48.151          -3.327          -2.237         -11.202           53.788  *
+   10 (vir)     2          48.151          -3.327          -2.237         -11.202           53.789  *
    11 (vir)     2          72.863          -0.649          -5.698         -16.288           82.804  *
-   12 (vir)     2          84.157          -4.594          -2.176         -13.888           91.275  *
-   13 (vir)     2         464.035           0.001          -8.435         -38.495          494.095  *
+   12 (vir)     2          84.157          -4.595          -2.176         -13.888           91.274  *
+   13 (vir)     2         464.035           0.001          -8.390         -38.495          494.141  *
  
  * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
  m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away
@@ -51,19 +51,19 @@
  
     n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
  
-    1 (occ)     3         -50.458          -0.011         -17.038         -28.891          -38.615
+    1 (occ)     3         -50.458          -0.007         -44.654         -28.891          -66.228
     2 (occ)     3          -3.180           0.511         -14.034          -9.637           -7.066
     3 (vir)     3           3.619          -0.509          -1.228          -4.976            6.859
     4 (vir)     3           4.227          -0.671          -0.816          -4.799            7.539
-    5 (vir)     3           4.227          -0.665          -0.815          -4.799            7.546
+    5 (vir)     3           4.227          -0.665          -0.816          -4.799            7.545
     6 (vir)     3           9.350          -2.374          -2.860          -7.639           11.755  *  m
-    7 (vir)     3          13.182          -1.605          -3.104          -8.925           17.399  *
+    7 (vir)     3          13.182          -1.605          -3.103          -8.925           17.399  *
     8 (vir)     3          41.706          -3.840          -2.728         -11.489           46.627  *
     9 (vir)     3          41.706          -3.840          -2.728         -11.489           46.627  *
    10 (vir)     3          48.152          -3.327          -2.237         -11.202           53.789  *
    11 (vir)     3          72.863          -0.649          -5.698         -16.288           82.804  *
-   12 (vir)     3          84.156          -4.594          -2.176         -13.888           91.274  *
-   13 (vir)     3         464.034           0.001          -8.435         -38.495          494.095  *
+   12 (vir)     3          84.156          -4.595          -2.176         -13.888           91.273  *
+   13 (vir)     3         464.034           0.001          -8.389         -38.495          494.141  *
  
  * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
  m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away
@@ -74,19 +74,19 @@
  
     n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
  
-    1 (occ)     4         -50.458          -0.011         -17.038         -28.891          -38.615
+    1 (occ)     4         -50.458          -0.007         -44.655         -28.891          -66.229
     2 (occ)     4          -3.180           0.511         -14.032          -9.637           -7.065
-    3 (vir)     4           3.630          -0.511          -1.229          -4.979            6.868
+    3 (vir)     4           3.630          -0.511          -1.228          -4.979            6.869
     4 (vir)     4           4.227          -0.671          -0.816          -4.799            7.539
-    5 (vir)     4           4.227          -0.665          -0.815          -4.799            7.546
+    5 (vir)     4           4.227          -0.665          -0.816          -4.799            7.545
     6 (vir)     4           9.361          -2.381          -2.857          -7.638           11.761  *  m
     7 (vir)     4          13.172          -1.603          -3.106          -8.926           17.389  *
     8 (vir)     4          41.706          -3.840          -2.728         -11.489           46.627  *
     9 (vir)     4          41.706          -3.841          -2.728         -11.489           46.626  *
-   10 (vir)     4          48.164          -3.330          -2.237         -11.201           53.799  *
+   10 (vir)     4          48.164          -3.330          -2.236         -11.201           53.799  *
    11 (vir)     4          72.862          -0.650          -5.699         -16.289           82.801  *
-   12 (vir)     4          84.147          -4.594          -2.176         -13.888           91.265  *
-   13 (vir)     4         464.032           0.001          -8.434         -38.495          494.093  *
+   12 (vir)     4          84.147          -4.595          -2.176         -13.888           91.264  *
+   13 (vir)     4         464.032           0.001          -8.389         -38.495          494.138  *
  
  * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
  m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away
@@ -97,19 +97,19 @@
  
     n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
  
-    1 (occ)     5         -50.458          -0.011         -17.038         -28.891          -38.615
+    1 (occ)     5         -50.458          -0.007         -44.657         -28.891          -66.231
     2 (occ)     5          -3.183           0.511         -14.023          -9.635           -7.059
     3 (vir)     5           3.682          -0.522          -1.233          -4.991            6.919
     4 (vir)     5           4.227          -0.671          -0.816          -4.799            7.539
-    5 (vir)     5           4.227          -0.665          -0.815          -4.799            7.546
-    6 (vir)     5           9.418          -2.419          -2.841          -7.632           11.790  *  m
+    5 (vir)     5           4.227          -0.665          -0.816          -4.799            7.545
+    6 (vir)     5           9.418          -2.419          -2.840          -7.632           11.791  *  m
     7 (vir)     5          13.118          -1.592          -3.122          -8.931           17.336  *
     8 (vir)     5          41.706          -3.840          -2.728         -11.489           46.627  *
     9 (vir)     5          41.706          -3.841          -2.728         -11.489           46.626  *
    10 (vir)     5          48.230          -3.341          -2.233         -11.199           53.854  *
    11 (vir)     5          72.857          -0.654          -5.705         -16.292           82.789  *
    12 (vir)     5          84.095          -4.595          -2.174         -13.887           91.214  *
-   13 (vir)     5         464.017           0.001          -8.431         -38.495          494.082  *
+   13 (vir)     5         464.017           0.001          -8.386         -38.495          494.127  *
  
  * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
  m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away
@@ -120,19 +120,19 @@
  
     n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
  
-    1 (occ)     6         -50.458          -0.011         -17.038         -28.891          -38.615
+    1 (occ)     6         -50.458          -0.007         -44.660         -28.891          -66.234
     2 (occ)     6          -3.189           0.513         -14.010          -9.631           -7.056
-    3 (vir)     6           3.835          -0.548          -1.246          -5.027            7.068
+    3 (vir)     6           3.835          -0.548          -1.247          -5.027            7.068
     4 (vir)     6           4.227          -0.672          -0.815          -4.799            7.540
-    5 (vir)     6           4.227          -0.665          -0.815          -4.799            7.547
-    6 (vir)     6           9.602          -2.537          -2.792          -7.607           11.880  *  m
+    5 (vir)     6           4.227          -0.665          -0.816          -4.799            7.546
+    6 (vir)     6           9.602          -2.538          -2.791          -7.607           11.880  *  m
     7 (vir)     6          12.948          -1.565          -3.169          -8.954           17.168  *
     8 (vir)     6          41.706          -3.840          -2.728         -11.489           46.627  *
     9 (vir)     6          41.706          -3.842          -2.728         -11.489           46.625  *
    10 (vir)     6          48.425          -3.373          -2.224         -11.190           54.019  *
-   11 (vir)     6          72.841          -0.664          -5.718         -16.300           82.759  *
-   12 (vir)     6          83.944          -4.589          -2.169         -13.886           91.072  *
-   13 (vir)     6         463.974           0.001          -8.429         -38.496          494.042  *
+   11 (vir)     6          72.841          -0.663          -5.718         -16.300           82.760  *
+   12 (vir)     6          83.944          -4.588          -2.169         -13.886           91.073  *
+   13 (vir)     6         463.974           0.001          -8.383         -38.496          494.087  *
  
  * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
  m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away
@@ -143,19 +143,19 @@
  
     n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
  
-    1 (occ)     7         -50.458          -0.011         -17.038         -28.891          -38.615
+    1 (occ)     7         -50.458          -0.007         -44.654         -28.891          -66.228
     2 (occ)     7          -3.198           0.516         -14.027          -9.626           -7.082
     3 (vir)     7           4.048          -0.578          -1.260          -5.082            7.292
     4 (vir)     7           4.227          -0.672          -0.815          -4.799            7.540
-    5 (vir)     7           4.227          -0.666          -0.814          -4.799            7.547
+    5 (vir)     7           4.227          -0.665          -0.815          -4.799            7.546
     6 (vir)     7           9.926          -2.721          -2.725          -7.530           12.009  *  m
     7 (vir)     7          12.649          -1.548          -3.242          -9.024           16.883  *
     8 (vir)     7          41.705          -3.839          -2.728         -11.489           46.627  *
-    9 (vir)     7          41.705          -3.840          -2.728         -11.489           46.627  *
+    9 (vir)     7          41.705          -3.840          -2.728         -11.489           46.626  *
    10 (vir)     7          48.715          -3.414          -2.208         -11.177           54.271  *
    11 (vir)     7          72.817          -0.671          -5.723         -16.313           82.735  *
-   12 (vir)     7          83.721          -4.558          -2.165         -13.883           90.880  *
-   13 (vir)     7         463.911           0.001          -8.437         -38.498          493.972  *
+   12 (vir)     7          83.721          -4.559          -2.165         -13.883           90.879  *
+   13 (vir)     7         463.911           0.001          -8.392         -38.498          494.017  *
  
  * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
  m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away

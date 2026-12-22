@@ -4,8 +4,8 @@ Inputs and outputs for the CP2K pull request that splits every AO function ϕ_μ
 (least-squares fit of ϕ_μ by the diffuse parts, exponents at or below `GW%SEPARATE_CORE_VALENCE_BASIS`, of the contracted functions of its set and l)
 and a steep part h_μ, for all-electron G₀W₀ with `GW%FROZEN_CORE_BELOW_VBM`.
 
-- Current CP2K master: commit `eaf6e1ec7` (20 Dec 2026); the runs of the current CP2K master used `6be135979`, which
-  has the same files `src/bandstructure/*` and `src/input_cp2k_properties_dft.F`.
+- Current CP2K master: commit `c81a53b47` (22 Dec 2026). Sections 2-5 were run with it and with it plus this pull
+  request; the 40 runs of section 1 with an earlier version (see below).
 - Pull request: `pull_request.diff` (applied on top of the current CP2K master).
 - Units: eV. Gaps are "indirect / direct" as printed by CP2K. All k meshes are Γ-centred.
 - Cluster paths, user and host names in the outputs are replaced by `<run_dir>`, `<user>`, `<host>`.
@@ -64,7 +64,7 @@ contracted function must be a core or a valence function.`).
 | NaH (Fm-3m) | 14x14x14 | not implemented | 6.222 | 6.143 |
 | NaOH (P2₁) | 14x15x9 | not implemented | 6.755 | 6.701 |
 
-Last two columns: G₀W₀@PBE indirect gap on the production k mesh. All 40 runs of this pull request used the current CP2K master with this pull request (Otus, 4 nodes each), in the version before the review, which differs only by the Boys function of CP2K in place of an own series for the potential of the compensation Gaussians (mathematically the same function), named constants, and the interaction radii of the diffuse parts of elements without steep primitives, now computed with the GW threshold `EPS_FILTER` as for all other elements; the GW regtests give the same values with both; the three marked ¹ (BeF₂, BeO P4₂/mnm, Li₂O₂) additionally contain the separate fix of the sum over MPI ranks in `valence_compensation_exchange`, without which the current CP2K master stops with an MPI error once that array exceeds 2³¹ elements. Inputs and outputs: `pull_request_40_materials/` (output and band structure file compressed with xz).
+Last two columns: G₀W₀@PBE indirect gap on the production k mesh. All 40 runs of this pull request used the current CP2K master with this pull request (Otus, 4 nodes each), in the version before the review, which differs only by the Boys function of CP2K in place of an own series for the potential of the compensation Gaussians (mathematically the same function), named constants, and the interaction radii of the diffuse parts of elements without steep primitives, now computed with the GW threshold `EPS_FILTER` as for all other elements; the GW regtests give the same values with both; the three marked ¹ (BeF₂, BeO P4₂/mnm, Li₂O₂) additionally contain the separate fix of the sum over MPI ranks in `valence_compensation_exchange`, without which the current CP2K master stops with an MPI error once that array exceeds 2³¹ elements. Inputs and outputs: `pull_request_40_materials/` (output and band structure file compressed with xz). Two of the 40 were rerun with the final version of this pull request on the current CP2K master `c81a53b47` (which adds RPA forces through the steep terms and half-shifted k meshes) and give the same gaps: BeTe (F-43m) 2.958 / 4.680 eV and LiI (Fm-3m) 5.958 / 5.968 eV.
 
 ## 2. Σˣ at k-points outside the SCF k mesh (`LiH_band_path/`)
 
@@ -125,11 +125,12 @@ below it), `SEPARATE_CORE_VALENCE_BASIS 30`.
 
 | | HF gap | G₀W₀ gap |
 |---|---|---|
-| current CP2K master | 11.288 / 12.512 | 6.300 / 7.191 |
+| current CP2K master | 11.484 / 12.672 | 6.433 / 7.323 |
 | this pull request | 11.484 / 12.672 | 6.433 / 7.323 |
 
-The current CP2K master leaves out the exchange with the two steep H functions (exponents 706 and 106 bohr⁻²) when no
-band lies below `FROZEN_CORE_BELOW_VBM`.
+The current CP2K master already includes the exchange with the two steep H functions (exponents 706 and 106 bohr⁻²)
+when no band lies below `FROZEN_CORE_BELOW_VBM` (an older master gave 6.300 / 7.191 eV). For a basis without mixed
+contractions this pull request gives the same result.
 
 ## 4. NaH with the mixed contractions, 4x4x4 (`NaH_4x4x4_mixed_contractions/`)
 
@@ -138,14 +139,23 @@ This pull request: G₀W₀ 6.307 / 7.238, HF 11.368 / 12.587 (current CP2K mast
 ## 5. Regtest 25 (`regtest_25/`)
 
 The second Li s function of `25_RIRS_G0W0_PBE_LiH_all_electron_frozen_core.inp` now mixes a primitive with exponent
-15 bohr⁻² and one with 2.45 bohr⁻². Current CP2K master: not implemented. This pull request: 13.895 / 13.910 (old
+15 bohr⁻² and one with 2.45 bohr⁻². Current CP2K master: not implemented. This pull request: 13.896 / 13.911 (old
 input: 13.898 / 13.913). The band path of the test now also has the point Q = (1/4, 0, 0), which is not on the SCF
 k mesh, so the test covers Σˣ outside the mesh (section 2); a new matcher (`GW_Sigma_x_band_2_kpoint_2` in
 `tests/matchers.toml`) reads Σˣ of the valence band at Q from `bandstructure_SCF_and_G0W0`: −14.006 eV. Run time
 (release build, 2 MPI ranks x 2 threads, test alone, the same build on a loaded login node): 8.2 s with the old
 input, 8.3 s with the new one.
 
-## Known limit
+## Known limits
+
+The diffuse part v_μ is the least-squares fit of ϕ_μ by the diffuse primitives, so the steep rest h_μ keeps a small
+diffuse tail, which the one-centre expansion (l ≤ 6) treats approximately. The same function space written once as a
+mixed contraction and once as separate functions gives: regtest 25 (Li s 15 contracted with 2.45 bohr⁻²) G₀W₀ gaps
+13.897 / 13.912 vs 13.897 / 13.913 eV, Σˣ of the valence band at (1/4, 0, 0) −14.014 vs −14.010 eV; the RPA regtest
+`11_RIRS_RPA_PBE_LiH_frozen_core.inp` with Li s 20 contracted with 1.5 bohr⁻² (coefficient 0.3) gives the same SCF and
+correlation energy, E^EXX −2.3709856 vs −2.3713668 Ha (0.4 mHa, 10 meV) and Σˣ of the conduction band at Γ −3.928 vs
+−3.936 eV. This is a worst case (one diffuse primitive, exponent ratio 13).
+
 
 Σˣ of empty levels more than 300 eV above the gap depends on the exponent of the Gaussian compensation charges
 (NaH, 4x4x4: exponent 4 vs 8 bohr⁻² changes Σˣ by at most 0.02 eV for levels within 30 eV of the gap, 0.23 eV for

@@ -18,27 +18,25 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-20 16:39:46.805
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-22 14:54:18.962
  ***** ** ***  *** **   PROGRAM STARTED ON <placeholder>
  **    ****   ******    PROGRAM STARTED BY                              <user>
- ***** **    ** ** **   PROGRAM PROCESS ID                               2240750
+ ***** **    ** ** **   PROGRAM PROCESS ID                                 20232
   **** **  *******  **  PROGRAM STARTED IN <placeholder>
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
- CP2K| source code revision number:                                   6be1359796
+ CP2K| source code revision number:                                     c81a53b4
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
  CP2K|            nblas libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-20 15:53:00
+ CP2K| Program compiled at                                   2026-12-22 05:27:36
  CP2K| Program compiled on                                                <host>
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
- CP2K| Program compiled in    <run_dir>
- CP2K|                        93_sigma_x_split_pr/build_master
- CP2K| Program executable     <run_dir>
- CP2K|                        93_sigma_x_split_pr/runtime_master/cp2k.psmp
- CP2K| Data directory path    <run_dir>
- CP2K|                        93_sigma_x_split_pr/source/data
+ CP2K| Program compiled in                                <path>
+ CP2K| Program executable     <path>
+ CP2K|                        93_sigma_x_split_pr/runtime_master2/cp2k.psmp
+ CP2K| Data directory path                          <path>
  CP2K| Input file name                                                    gw.inp
 
  GLOBAL| Force Environment number                                              1
@@ -64,18 +62,18 @@
  GLOBAL| Number of distributed systems (nodes)                                 1
  GLOBAL| Number of threads for this process                                    2
  GLOBAL| This output is from process                                           0
- GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                       256M
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
  GLOBAL| CPU model name                          AMD EPYC 9655 96-Core Processor
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal            526933628     526933628     526933628     526933628
- MEMORY| MemFree             140106796     140106796     140106796     140106796
- MEMORY| Buffers                  2068          2068          2068          2068
- MEMORY| Cached              175430172     175430172     175430172     175430172
- MEMORY| Slab                 32107936      32107936      32107936      32107936
- MEMORY| SReclaimable         25325736      25325736      25325736      25325736
- MEMORY| MemLikelyFree       329810388     329810388     329810388     329810388
+ MEMORY| MemTotal            526935252     526935252     526935252     526935252
+ MEMORY| MemFree             293932612     293932612     293932612     293932612
+ MEMORY| Buffers                   168           168           168           168
+ MEMORY| Cached              112801436     112801436     112801436     112801436
+ MEMORY| Slab                 32166884      32166884      32166884      32166884
+ MEMORY| SReclaimable         27749908      27749908      27749908      27749908
+ MEMORY| MemLikelyFree       424287388     424287388     424287388     424287388
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -626,11 +624,11 @@
   Overlap energy of the core charge distribution:               0.00000000001361
   Self energy of the core charge distribution:                 -7.75760677378165
   Core Hamiltonian energy:                                      0.75912725857754
-  Hartree energy:                                               3.38002623570731
+  Hartree energy:                                               3.38002623570730
   Exchange-correlation energy:                                 -1.37825997364042
 
   GAPW| Exc from hard and soft atomic rho1:                    -0.82912597377764
-  GAPW| local Eh = 1 center integrals:                         -2.17740107957290
+  GAPW| local Eh = 1 center integrals:                         -2.17740107957289
 
   Total energy:                                                -8.00324030647416
 
@@ -680,7 +678,7 @@
  Input: Analytic continuation                                         NEVANLINNA
  Input: Filter threshold for sparse tensor operations                    1.0E-10
  Input: Apply Hedin shift                                                      F
- Detected: Available memory per MPI process                             135.7 GB
+ Detected: Available memory per MPI process                             174.3 GB
  
  Input: RI-RS Tikhonov regularization                                   1.00E-08
  Input: GW flavour                                                          G0W0
@@ -703,7 +701,7 @@
  *    |                      be a core or a valence function.                  *
  *  O/|                                                                        *
  * /| |                                                                        *
- * / \                                           bandstructure/gw_utils.F:1022 *
+ * / \                                           bandstructure/gw_utils.F:1052 *
  *******************************************************************************
 
 
@@ -716,3 +714,18 @@
             3 qs_energies_properties
             2 qs_energies
             1 CP2K
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
+  Proc: [[14181,1],0]
+  Errorcode: 1
+
+NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.
+You may or may not see output from other processes, depending on
+exactly when Open MPI kills them.
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+prterun has exited due to process rank 0 with PID 0 on node <host> calling
+"abort". This may have caused other processes in the application to be
+terminated by signals sent by prterun (as reported here).
+--------------------------------------------------------------------------
+ 
