@@ -1809,7 +1809,7 @@ index 706965e87..f12e4f10e 100644
                                          bs_env%cfm_mo_coeff_kp(1:bs_env%nkp_scf_desymm, :), &
                                          gwkp_env%psi_valence_rows_lm_k, bs_env%valence_aos)
 diff --git a/src/bandstructure/gw_utils.F b/src/bandstructure/gw_utils.F
-index 7aed76faf..25cc5b1da 100644
+index 7aed76faf..81651b32a 100644
 --- a/src/bandstructure/gw_utils.F
 +++ b/src/bandstructure/gw_utils.F
 @@ -14,6 +14,7 @@
@@ -2270,7 +2270,7 @@ index 7aed76faf..25cc5b1da 100644
        n_cgf = 0
        n_sgf = 0
        DO jset = 1, SIZE(sets)
-@@ -1204,108 +1235,286 @@ CONTAINS
+@@ -1204,108 +1235,285 @@ CONTAINS
           last_cgf = basis%last_cgf(basis%nshell(iset), iset)
           first_sgf = basis%first_sgf(1, iset)
           last_sgf = basis%last_sgf(basis%nshell(iset), iset)
@@ -2418,7 +2418,8 @@ index 7aed76faf..25cc5b1da 100644
 +!>        (weight over energy), but they set the energy range of the minimax grids;
 +!>        bs_env%n_mo_retained is lowered to the highest band with w_n(k) >= 0.1 at all k points,
 +!>        so that they are left out of G in χ and Σᶜ. An occupied band above the frozen core with
-+!>        w_n(k) < 0.1 aborts, one with w_n(k) < 0.9 gives a warning.
++!>        w_n(k) < 0.1 aborts, one with w_n(k) < 0.9 gives a warning
++!>        (G₀W₀ gaps of ZnO with such a band were 0.2 to 1.2 eV too large).
 +!>
 +!> \param qs_env ...
  !> \param bs_env ...
@@ -2430,19 +2431,18 @@ index 7aed76faf..25cc5b1da 100644
  
        CHARACTER(LEN=*), PARAMETER :: routineN = 'project_mo_coeff_onto_valence_basis'
 -      REAL(KIND=dp), PARAMETER :: valence_weight_threshold = 0.1_dp
-+      ! warning below accurate_valence_weight: G₀W₀ gaps of ZnO were 0.2 to 1.2 eV too large with
-+      ! an occupied band below it; abort below valence_weight_threshold
 +      REAL(KIND=dp), PARAMETER :: accurate_valence_weight = 0.90_dp, &
-+                                  valence_weight_threshold = 0.1_dp
++         valence_weight_threshold = 0.1_dp
  
-+      CHARACTER(LEN=512)                                 :: message
-       INTEGER                                            :: handle, i_col, i_kp, i_mo, i_row, ispin, &
+-      INTEGER                                            :: handle, i_col, i_kp, i_mo, i_row, ispin, &
 -                                                            n_ao, n_col_local, n_mo, &
 -                                                            n_mo_col_local, n_row_local
 -      INTEGER, DIMENSION(:), POINTER                     :: col_indices, mo_col_indices, row_indices
 -      LOGICAL, ALLOCATABLE                               :: ao_is_valence(:)
-+                                                            i_mo_smallest, n_ao, n_col_local, &
-+                                                            n_mo, n_row_local, n_val
++      CHARACTER(LEN=512)                                 :: message
++      INTEGER                                            :: handle, i_col, i_kp, i_mo, &
++                                                            i_mo_smallest, i_row, ispin, n_ao, &
++                                                            n_col_local, n_mo, n_row_local, n_val
 +      INTEGER, DIMENSION(:), POINTER                     :: col_indices, row_indices
 +      REAL(KIND=dp)                                      :: smallest_occupied_weight
        REAL(KIND=dp), ALLOCATABLE                         :: valence_weight(:), valence_weight_k(:)
@@ -2629,7 +2629,7 @@ index 7aed76faf..25cc5b1da 100644
  
        DO i_mo = MIN(bs_env%n_mo_retained, n_mo), MAXVAL(bs_env%n_occ(1:bs_env%n_spin)) + 2, -1
           IF (valence_weight(i_mo) >= valence_weight_threshold) EXIT
-@@ -1314,6 +1523,18 @@ CONTAINS
+@@ -1314,6 +1522,18 @@ CONTAINS
           WRITE (bs_env%unit_nr, '(T2,A,F4.1,A,T71,I10)') 'Bands with valence weight below', &
              valence_weight_threshold, &
              ' left out of G in χ and Σᶜ', MIN(bs_env%n_mo_retained, n_mo) - i_mo
@@ -2648,7 +2648,7 @@ index 7aed76faf..25cc5b1da 100644
        END IF
        bs_env%n_mo_retained = i_mo
  
-@@ -1321,6 +1542,102 @@ CONTAINS
+@@ -1321,6 +1541,102 @@ CONTAINS
  
     END SUBROUTINE project_mo_coeff_onto_valence_basis
  
@@ -2751,7 +2751,7 @@ index 7aed76faf..25cc5b1da 100644
  ! **************************************************************************************************
  !> \brief Length of the shortest nonzero lattice vector L = n1 a1 + n2 a2 + n3 a3 with n_i = 0 in
  !>        non-periodic directions (|n_i| <= 2 covers any reasonably reduced cell).
-@@ -2674,6 +2991,16 @@ CONTAINS
+@@ -2674,6 +2990,16 @@ CONTAINS
           ri_basis => bs_env%basis_set_RI(ibasis)%gto_basis_set
           CALL init_interaction_radii_orb_basis(ri_basis, bs_env%eps_filter)
  
