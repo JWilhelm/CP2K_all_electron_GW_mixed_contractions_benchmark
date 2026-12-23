@@ -1,0 +1,47 @@
+ 
+  kpoint:       1             coordinate:     0.0000    0.0000    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     8 level(s), Padé fallback for     6 level(s); smallest relative Pick eigenvalue -1.44E-03
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     1         -44.614          -0.019         -44.450         -28.725          -60.357  *
+    2 (occ)     1          -4.929           2.838         -15.527          -9.982           -7.637  *
+    3 (vir)     1          16.036          -6.057          -5.265         -12.027           16.741  *
+    4 (vir)     1          18.856          -4.434          -1.801          -7.951           20.572  *
+    5 (vir)     1          18.856          -4.432          -1.801          -7.951           20.574  *
+    6 (vir)     1          18.856          -4.428          -1.801          -7.951           20.579  *
+    7 (vir)     1          45.689          -2.809          -3.425         -10.972           50.427  *
+    8 (vir)     1          47.700          -1.539          -2.606         -11.662           55.217  *
+    9 (vir)     1          47.700          -1.552          -2.606         -11.662           55.203  *
+   10 (vir)     1          47.700          -1.430          -2.606         -11.662           55.325  *
+   11 (vir)     1          91.756           1.995          -2.224         -14.130          105.657  *
+   12 (vir)     1         132.244           1.566          -4.414         -16.492          145.888  *
+   13 (vir)     1         392.785           0.452          -1.112         -18.451          410.576  *
+   14 (vir)     1         514.153          -0.001          -7.560         -37.954          544.547  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ 
+  kpoint:       2             coordinate:     0.2500    0.0000    0.2500                  spin:  1
+ 
+ analytic continuation: Nevanlinna for     9 level(s), Padé fallback for     5 level(s); smallest relative Pick eigenvalue -5.28E-03
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     2         -44.586          -0.027         -44.400         -28.771          -60.242  *
+    2 (occ)     2          -3.386           2.779         -14.917          -9.930           -5.594  *
+    3 (vir)     2          12.017          -5.329          -4.778         -10.491           12.402  *  m
+    4 (vir)     2          13.883          -2.669          -2.069          -7.770           16.915  *
+    5 (vir)     2          13.883          -2.640          -1.896          -7.770           17.117  *
+    6 (vir)     2          17.861          -4.424          -2.902          -9.008           19.543  *
+    7 (vir)     2          35.301          -2.663          -2.522          -9.938           40.054  *
+    8 (vir)     2          50.191          -0.422          -2.502         -11.669           58.936  *
+    9 (vir)     2          50.191           2.169          -2.531         -11.669           61.498  *
+   10 (vir)     2          52.562          -0.776          -3.372         -12.467           60.882  *
+   11 (vir)     2          92.446           2.301          -2.229         -14.090          106.608  *
+   12 (vir)     2         109.686           0.670          -4.397         -16.142          122.101  *
+   13 (vir)     2         391.254           0.323          -1.115         -18.365          408.826  *
+   14 (vir)     2         487.420          -0.001          -7.918         -38.343          517.844  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away

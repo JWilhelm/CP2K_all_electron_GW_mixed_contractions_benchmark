@@ -1,0 +1,46 @@
+ 
+  kpoint:       1             coordinate:     0.0000    0.0000    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for    10 level(s), Padé fallback for     3 level(s); smallest relative Pick eigenvalue -1.50E-06
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     1         -50.449          -0.004         -44.498         -28.799          -66.152
+    2 (occ)     1          -3.189           0.501         -14.068          -9.637           -7.120
+    3 (vir)     1           3.619          -0.510          -1.221          -4.966            6.854
+    4 (vir)     1           4.219          -0.611          -0.825          -4.800            7.583
+    5 (vir)     1           4.219          -0.605          -0.790          -4.800            7.624
+    6 (vir)     1           9.344          -2.017          -2.873          -7.629           12.083  *  m
+    7 (vir)     1          13.172          -1.139          -3.099          -8.922           17.856  *
+    8 (vir)     1          41.694          -2.676          -2.732         -11.484           47.770  *
+    9 (vir)     1          41.694          -2.686          -2.702         -11.484           47.790  *
+   10 (vir)     1          48.140          -2.266          -2.233         -11.193           54.835  *
+   11 (vir)     1          74.265          -0.502          -5.678         -16.347           84.433  *
+   12 (vir)     1          84.225          -3.154          -2.233         -13.940           92.777  *
+   13 (vir)     1         458.537           0.001          -8.397         -38.600          488.741  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away
+ 
+  kpoint:       2             coordinate:     0.2500    0.0000    0.0000                  spin:  1
+ 
+ analytic continuation: Nevanlinna for    10 level(s), Padé fallback for     3 level(s); smallest relative Pick eigenvalue -1.50E-06
+ 
+    n           k   ϵ_nk^DFT (eV)     Σ^c_nk (eV)     Σ^x_nk (eV)    v_nk^xc (eV)   ϵ_nk^G0W0 (eV)
+ 
+    1 (occ)     2         -50.449          -0.004         -44.504         -28.799          -66.158
+    2 (occ)     2          -3.198           0.501         -14.045          -9.631           -7.111
+    3 (vir)     2           3.835          -0.540          -1.238          -5.016            7.074
+    4 (vir)     2           4.220          -0.610          -0.824          -4.800            7.586
+    5 (vir)     2           4.220          -0.604          -0.790          -4.800            7.625
+    6 (vir)     2           9.595          -2.059          -2.804          -7.598           12.329  *  m
+    7 (vir)     2          12.937          -1.103          -3.162          -8.951           17.623  *
+    8 (vir)     2          41.694          -2.682          -2.732         -11.484           47.764  *
+    9 (vir)     2          41.694          -2.693          -2.702         -11.484           47.783  *
+   10 (vir)     2          48.414          -2.338          -2.220         -11.181           55.038  *
+   11 (vir)     2          74.248          -0.514          -5.704         -16.361           84.391  *
+   12 (vir)     2          84.006          -3.146          -2.220         -13.935           92.575  *
+   13 (vir)     2         458.474           0.001          -8.387         -38.602          488.689  *
+ 
+ * not reliable: the fit windows disagree, fewer than two fit windows have a Nevanlinna interpolant, or an unstable or multi-solution level lies between this level and the HOMO (occupied) or the LUMO (virtual)
+ m multi-solution level: a second quasiparticle solution within 1.5 eV carries more than a quarter of the weight, or a solution of larger weight lies further away

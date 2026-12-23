@@ -1,7 +1,7 @@
 # All-electron RI-RS G₀W₀ in CP2K: contracted functions with steep and diffuse exponents
 
 Inputs and outputs for the CP2K pull request that splits every AO function ϕ_μ = v_μ + h_μ into a diffuse part v_μ
-(least-squares fit of ϕ_μ by the diffuse parts, exponents at or below `GW%SEPARATE_CORE_VALENCE_BASIS`, of the contracted functions of its set and l)
+(least-squares fit of ϕ_μ by all diffuse primitives, exponents at or below `GW%SEPARATE_CORE_VALENCE_BASIS`, of its set and l)
 and a steep part h_μ, for all-electron G₀W₀ with `GW%FROZEN_CORE_BELOW_VBM`.
 
 - Current CP2K master: commit `c81a53b47` (22 Dec 2026). Sections 2-5 were run with it and with it plus this pull
@@ -64,7 +64,27 @@ contracted function must be a core or a valence function.`).
 | NaH (Fm-3m) | 14x14x14 | not implemented | 6.222 | 6.143 |
 | NaOH (P2₁) | 14x15x9 | not implemented | 6.755 | 6.701 |
 
-Last two columns: G₀W₀@PBE indirect gap on the production k mesh. All 40 runs of this pull request used the current CP2K master with this pull request (Otus, 4 nodes each), in the version before the review, which differs only by the Boys function of CP2K in place of an own series for the potential of the compensation Gaussians (mathematically the same function), named constants, and the interaction radii of the diffuse parts of elements without steep primitives, now computed with the GW threshold `EPS_FILTER` as for all other elements; the GW regtests give the same values with both; the three marked ¹ (BeF₂, BeO P4₂/mnm, Li₂O₂) additionally contain the separate fix of the sum over MPI ranks in `valence_compensation_exchange`, without which the current CP2K master stops with an MPI error once that array exceeds 2³¹ elements. Inputs and outputs: `pull_request_40_materials/` (output and band structure file compressed with xz). Two of the 40 were rerun with the final version of this pull request on the current CP2K master `c81a53b47` (which adds RPA forces through the steep terms and half-shifted k meshes) and give the same gaps: BeTe (F-43m) 2.958 / 4.680 eV and LiI (Fm-3m) 5.958 / 5.968 eV.
+Last two columns: G₀W₀@PBE indirect gap on the production k mesh. All 40 runs of this pull request used the current CP2K master with this pull request (Otus, 4 nodes each), in an earlier version, which differs by the fit of the diffuse part (compared in the next section), the Boys function of CP2K in place of an own series for the potential of the compensation Gaussians (mathematically the same function), named constants, and the interaction radii of the diffuse parts of elements without steep primitives, now computed with the GW threshold `EPS_FILTER` as for all other elements; the GW regtests give the same values with both; the three marked ¹ (BeF₂, BeO P4₂/mnm, Li₂O₂) additionally contain the separate fix of the sum over MPI ranks in `valence_compensation_exchange`, without which the current CP2K master stops with an MPI error once that array exceeds 2³¹ elements. Inputs and outputs: `pull_request_40_materials/` (output and band structure file compressed with xz). Two of the 40 were rerun with a later version (same fit as the 40 runs) on the current CP2K master `c81a53b47` (which adds RPA forces through the steep terms and half-shifted k meshes) and give the same gaps: BeTe (F-43m) 2.958 / 4.680 eV and LiI (Fm-3m) 5.958 / 5.968 eV.
+
+### Earlier and final fit of the diffuse part (`fit_by_all_diffuse_primitives/`)
+
+The 40 runs above fitted the diffuse part v_μ by the diffuse parts of the contracted functions; the final version of this
+pull request fits it by all diffuse primitives of the set and l. For the `QZ-RPA-AE` sets of H and Be both fits are identical,
+for the s functions of Li v_μ changes by at most 0.5 %. All six cubic Li compounds of the 40 were therefore run again
+with the final fit, on the production k mesh and with the same inputs. G₀W₀@PBE gaps "indirect / direct", eV:
+
+| compound | k mesh | earlier fit | final fit |
+|---|---|---|---|
+| LiF (Fm-3m) | 17x17x17 | 13.284 / 13.284 | 13.283 / 13.283 |
+| LiCl (Fm-3m) | 14x14x14 | 9.190 / 9.192 | 9.190 / 9.192 |
+| LiBr (Fm-3m) | 13x13x13 | 7.174 / 7.178 | 7.174 / 7.178 |
+| LiI (Fm-3m) | 12x12x12 | 5.958 / 5.968 | 5.958 / 5.968 |
+| Li₂S (Fm-3m) | 12x12x12 | 5.245 / 6.135 | 5.245 / 6.135 |
+| LiMgN (F-43m) | 14x14x14 | 3.787 / 3.787 | 3.787 / 3.787 |
+
+Of the 9265 levels below 20 eV (all occupied and the lowest empty ones, all k-points of the output), Σˣ changes by at most
+7 meV. The G₀W₀ energy changes by more than 16 meV for 7 levels only (up to 0.18 eV); Σˣ of these 7 is the same within
+1 meV, and CP2K marks them in both runs with `*`: their analytic continuation of Σᶜ is not reliable.
 
 ## 2. Σˣ at k-points outside the SCF k mesh (`LiH_band_path/`)
 
@@ -139,18 +159,38 @@ This pull request: G₀W₀ 6.307 / 7.238, HF 11.368 / 12.587 (current CP2K mast
 ## 5. Regtest 25 (`regtest_25/`)
 
 The second Li s function of `25_RIRS_G0W0_PBE_LiH_all_electron_frozen_core.inp` now mixes a primitive with exponent
-15 bohr⁻² and one with 2.45 bohr⁻². Current CP2K master: not implemented. This pull request: 13.896 / 13.911 (old
-input: 13.898 / 13.913). The band path of the test now also has the point Q = (1/4, 0, 0), which is not on the SCF
-k mesh, so the test covers Σˣ outside the mesh (section 2); a new matcher (`GW_Sigma_x_band_2_kpoint_2` in
-`tests/matchers.toml`) reads Σˣ of the valence band at Q from `bandstructure_SCF_and_G0W0`: −14.006 eV. Run time
-(release build, 2 MPI ranks x 2 threads, test alone, the same build on a loaded login node): 8.2 s with the old
-input, 8.3 s with the new one.
+15 bohr⁻² with two diffuse ones (2.45 and 1.2 bohr⁻²). Current CP2K master: not implemented. The band path of the test
+now also has the point Q = (1/4, 0, 0), which is not on the SCF k mesh; a new matcher (`GW_Sigma_x_band_2_kpoint_2` in
+`tests/matchers.toml`) reads Σˣ of the valence band at Q from `bandstructure_SCF_and_G0W0`.
+
+| | G₀W₀ gap | Σˣ, valence band at Q |
+|---|---|---|
+| this pull request (fit by all diffuse primitives), `pull_request/` | 13.958 / 13.970 | −14.038 |
+| earlier version (fit by the diffuse parts of the contracted functions), `earlier_version_of_the_fit/` | 13.963 / 13.970 | −14.045 |
+
+Run time 9-11 s (release build, 2 MPI ranks x 2 threads, loaded login node).
+
+## 6. The whole crystal shifted in its cell (`shifted_crystal/`)
+
+Outside the k mesh, the Coulomb interaction of the compensation Gaussians is interpolated with the shortest lattice
+vectors R + N L, not with the shortest distances of each atom pair. The result there depends on which periodic image of
+an atom lies in the cell. Test: LiH with steep functions on Li and H, the whole crystal at two positions in its cell, so that
+only one of the two atoms changes its periodic image. Σˣ of the valence band, eV:
+
+| system, k mesh | k outside the mesh | first position | second position |
+|---|---|---|---|
+| Li-H in a cubic cell of 6 Å, 2x2x1 | (1/4, 0, 0) | −14.162 (`cell6_apart`) | −14.192 (`cell6_together`) |
+| rock-salt LiH, 2x2x2 | (1/4, 0, 1/4) | −14.917 (`fcc_in_222`) | −14.921 (`fcc_folded_222`) |
+| rock-salt LiH, 4x4x4 | (1/8, 0, 1/8) | −15.620 (`fcc_in_444`) | −15.620 (`fcc_folded_444`) |
+
+At Γ (on the mesh) the two runs agree in all three cases. The small basis of this test is not converged for gaps.
 
 ## Known limits
 
-The diffuse part v_μ is the least-squares fit of ϕ_μ by the diffuse primitives, so the steep rest h_μ keeps a small
-diffuse tail, which the one-centre expansion (l ≤ 6) treats approximately. The same function space written once as a
-mixed contraction and once as separate functions gives: regtest 25 (Li s 15 contracted with 2.45 bohr⁻²) G₀W₀ gaps
+Products of the steep rests h_μ of two different atoms are neglected.
+
+The steep rest h_μ keeps a small diffuse tail, which the one-centre expansion (l ≤ 6) treats approximately. The same function space written once as a
+mixed contraction and once as separate functions gives: LiH of section 5 with Li s 15 contracted with 2.45 bohr⁻² only G₀W₀ gaps
 13.897 / 13.912 vs 13.897 / 13.913 eV, Σˣ of the valence band at (1/4, 0, 0) −14.014 vs −14.010 eV; the RPA regtest
 `11_RIRS_RPA_PBE_LiH_frozen_core.inp` with Li s 20 contracted with 1.5 bohr⁻² (coefficient 0.3) gives the same SCF and
 correlation energy, E^EXX −2.3709856 vs −2.3713668 Ha (0.4 mHa, 10 meV) and Σˣ of the conduction band at Γ −3.928 vs
